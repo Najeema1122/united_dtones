@@ -1,3 +1,9 @@
 import GalleryPage from "../../../components/GalleryPage";
-export const metadata = { title: "Marble Gallery | United Stones" };
-export default function Page() { return <GalleryPage title="Marble Gallery"/>; }
+import { listMedia } from "../../../lib/media-store";
+
+export const dynamic = "force-dynamic";
+export const metadata = { title: "Marble Collection | United Stones" };
+export default async function Page() {
+  const uploads = await listMedia("gallery-marble");
+  return <GalleryPage uploads={uploads} title="Marble Collection" />;
+}

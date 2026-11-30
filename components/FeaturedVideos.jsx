@@ -22,13 +22,16 @@ function getVideoId(url) {
   }
 }
 
-export default function FeaturedVideos() {
+export default function FeaturedVideos({ uploads }) {
   const videos = featuredVideos.map(video => ({ ...video, id: getVideoId(video.url) })).filter(video => video.id);
   //{videos.map((video, index) => <article className="video-card" key={`${video.id}-${index}`}></article>)};
   return <section className="featured-videos section-shell" id="videos">
     <div className="section-title"><span /><h2>Featured Videos</h2><span /></div>
     <p className="videos-intro">Projects, materials and inspiration from United Stones.</p>
-    {videos.length ? <div className="video-grid">{videos.map((video, index) => <article className="video-card" key={`${video.id}-${index}`}>
+    {(uploads.length || videos.length) ? <div className="video-grid">{uploads.map(item => <article className="video-card" key={item.file}>
+      <div className="video-frame"><video src={item.src} controls playsInline preload="metadata" aria-label={item.title} /></div>
+      <h3>{item.title}</h3>
+    </article>)}{videos.map((video, index) => <article className="video-card" key={`${video.id}-${index}`}>
       <div className="video-frame"><iframe src={`https://www.youtube-nocookie.com/embed/${video.id}`} title={video.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div>
       <h3>{video.title}</h3>
     </article>)}</div> : <div className="video-grid video-grid-empty">{emptySlots.map(slot => <div className="video-card video-placeholder" key={slot} aria-label={`Featured video slot ${slot}`}>

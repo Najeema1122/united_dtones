@@ -3620,3 +3620,14 @@ button {
   .stat-value { transition: none; }
   .stat-value[data-pending="true"] { opacity: 1; }
 }
+.video-frame video { width: 100%; height: 100%; object-fit: contain; }
+
+.gallery-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.gallery-grid { width: 100%; }
+.gallery-footer { margin-top: auto; }
+.gallery-hero { background-color: #302b25; }
+.gallery-empty { grid-column: 1 / -1; text-align: center; color: #514a42; }

@@ -1,0 +1,22 @@
+.media-admin { max-width: 960px; margin: 0 auto; padding: 24px clamp(18px, 5vw, 52px) 64px; color: #28231e; font-family: "DM Sans", sans-serif; }
+.media-admin header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #d6c7aa; padding: 10px 0 20px; }
+.media-admin header a { font-family: "Playfair Display", Georgia, serif; font-size: 22px; }
+.media-admin h1, .media-admin h2 { font-family: "Playfair Display", Georgia, serif; }
+.media-admin h1 { font-size: clamp(34px, 6vw, 54px); margin: 32px 0 24px; }
+.media-admin h2 { font-size: 25px; margin: 0; }
+.media-admin label { display: grid; gap: 6px; font-weight: 600; }
+.media-admin input, .media-admin select { width: 100%; min-width: 0; padding: 11px; border: 1px solid #a89d8c; border-radius: 4px; background: white; color: #28231e; font: inherit; }
+.media-admin .admin-destination { margin-bottom: 20px; }
+.admin-panel { display: grid; gap: 14px; justify-items: start; padding: clamp(18px, 4vw, 32px); background: #f6f3ee; border: 1px solid #ddd4c4; }
+.admin-panel label { width: 100%; }
+.admin-panel p { margin: 0; }
+.admin-panel p:empty { display: none; }
+.admin-login { max-width: 440px; }
+.media-admin button { font: inherit; cursor: pointer; background: #302820; color: white; padding: 10px 18px; border-radius: 4px; border: 0; }
+.media-admin button:disabled { opacity: .55; cursor: wait; }
+.media-admin .admin-text-button { padding: 6px 0; background: transparent; color: #624824; text-decoration: underline; }
+.admin-library { margin-top: 32px; }
+.admin-library p { margin: 12px 0; }
+.admin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr)); gap: 16px; margin-top: 16px; }
+.admin-grid article { display: grid; gap: 6px; justify-items: start; align-content: start; overflow-wrap: anywhere; }
+.admin-grid img, .admin-grid video { width: 100%; aspect-ratio: 16/10; object-fit: cover; background: #151413; }
